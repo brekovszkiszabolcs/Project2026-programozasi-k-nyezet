@@ -7,7 +7,6 @@ import hu.nye.spring.core.entity.MovieEntity;
 import hu.nye.spring.core.exception.MovieNotFoundException;
 import hu.nye.spring.core.repistory.IMovieRepository;
 import hu.nye.spring.core.request.MovieRequest;
-import lombok.SneakyThrows;
 
 @Service
 public class MovieService implements IMovieService {
@@ -26,19 +25,25 @@ public class MovieService implements IMovieService {
     }
 
     @Override
-    @SneakyThrows
     public MovieEntity getMovieById(Long id) {
-        return movieRepository.findById(id).orElseThrow(MovieNotFoundException::new);
+        try {
+            return movieRepository.findById(id).orElseThrow(MovieNotFoundException::new);
+        } catch (MovieNotFoundException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override
-    @SneakyThrows
     public MovieEntity updateMovie(Long id, MovieRequest movieRequest) {
-        MovieEntity movieEntity = movieRepository.findById(id).orElseThrow(MovieNotFoundException::new);
-        movieEntity.setTitle(movieRequest.getTitle());
-        movieEntity.setDirector(movieRequest.getDirector());
-        movieEntity.setDuration(movieRequest.getDuration());
-        return movieRepository.save(movieEntity);
+        try {
+            MovieEntity movieEntity = movieRepository.findById(id).orElseThrow(MovieNotFoundException::new);
+            movieEntity.setTitle(movieRequest.getTitle());
+            movieEntity.setDirector(movieRequest.getDirector());
+            movieEntity.setDuration(movieRequest.getDuration());
+            return movieRepository.save(movieEntity);
+        } catch (MovieNotFoundException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override

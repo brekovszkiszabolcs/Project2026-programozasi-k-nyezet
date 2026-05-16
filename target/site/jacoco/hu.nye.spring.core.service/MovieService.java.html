@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="hu"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MovieService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">core</a> &gt; <a href="index.source.html" class="el_package">hu.nye.spring.core.service</a> &gt; <span class="el_source">MovieService.java</span></div><h1>MovieService.java</h1><pre class="source lang-java linenums">package hu.nye.spring.core.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import hu.nye.spring.core.entity.MovieEntity;
+import hu.nye.spring.core.exception.MovieNotFoundException;
+import hu.nye.spring.core.repistory.IMovieRepository;
+import hu.nye.spring.core.request.MovieRequest;
+
+@Service
+<span class="fc" id="L12">public class MovieService implements IMovieService {</span>
+
+    @Autowired
+    private IMovieRepository movieRepository;
+
+    @Override
+    public MovieEntity saveMovie(MovieRequest movieRequest) {
+<span class="fc" id="L19">        MovieEntity movieEntity = MovieEntity.builder()</span>
+<span class="fc" id="L20">                .title(movieRequest.getTitle())</span>
+<span class="fc" id="L21">                .director(movieRequest.getDirector())</span>
+<span class="fc" id="L22">                .duration(movieRequest.getDuration())</span>
+<span class="fc" id="L23">                .build();</span>
+<span class="fc" id="L24">        return movieRepository.save(movieEntity);</span>
+    }
+
+    @Override
+    public MovieEntity getMovieById(Long id) {
+        try {
+<span class="fc" id="L30">            return movieRepository.findById(id).orElseThrow(MovieNotFoundException::new);</span>
+<span class="fc" id="L31">        } catch (MovieNotFoundException e) {</span>
+<span class="fc" id="L32">            throw new RuntimeException(e);</span>
+        }
+    }
+
+    @Override
+    public MovieEntity updateMovie(Long id, MovieRequest movieRequest) {
+        try {
+<span class="fc" id="L39">            MovieEntity movieEntity = movieRepository.findById(id).orElseThrow(MovieNotFoundException::new);</span>
+<span class="fc" id="L40">            movieEntity.setTitle(movieRequest.getTitle());</span>
+<span class="fc" id="L41">            movieEntity.setDirector(movieRequest.getDirector());</span>
+<span class="fc" id="L42">            movieEntity.setDuration(movieRequest.getDuration());</span>
+<span class="fc" id="L43">            return movieRepository.save(movieEntity);</span>
+<span class="nc" id="L44">        } catch (MovieNotFoundException e) {</span>
+<span class="nc" id="L45">            throw new RuntimeException(e);</span>
+        }
+    }
+
+    @Override
+    public void deleteMovieById(Long id) {
+<span class="fc" id="L51">        movieRepository.deleteById(id);</span>
+<span class="fc" id="L52">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

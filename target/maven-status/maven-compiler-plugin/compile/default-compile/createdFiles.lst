@@ -1,0 +1,12 @@
+hu\nye\spring\core\controller\ExceptionHandlerController.class
+hu\nye\spring\core\entity\MovieEntity$Builder.class
+hu\nye\spring\core\Main.class
+hu\nye\spring\core\request\MovieRequest$Builder.class
+hu\nye\spring\core\entity\ScreeningEntity.class
+hu\nye\spring\core\request\MovieRequest.class
+hu\nye\spring\core\controller\MovieController.class
+hu\nye\spring\core\repistory\IMovieRepository.class
+hu\nye\spring\core\service\IMovieService.class
+hu\nye\spring\core\entity\MovieEntity.class
+hu\nye\spring\core\service\MovieService.class
+hu\nye\spring\core\exception\MovieNotFoundException.class

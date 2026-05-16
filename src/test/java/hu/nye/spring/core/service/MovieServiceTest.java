@@ -19,7 +19,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import hu.nye.spring.core.entity.MovieEntity;
-import hu.nye.spring.core.exception.MovieNotFoundException;
 import hu.nye.spring.core.repistory.IMovieRepository;
 import hu.nye.spring.core.request.MovieRequest;
 
@@ -76,7 +75,7 @@ class MovieServiceTest {
     void testGetMovieById_NotFound() {
         when(movieRepository.findById(99L)).thenReturn(Optional.empty());
 
-        assertThrows(MovieNotFoundException.class, () -> movieService.getMovieById(99L));
+        assertThrows(RuntimeException.class, () -> movieService.getMovieById(99L));
     }
 
     @Test

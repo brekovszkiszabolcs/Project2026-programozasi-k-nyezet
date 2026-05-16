@@ -1,0 +1,11 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+core,hu.nye.spring.core.request,MovieRequest.Builder,0,28,0,0,0,8,0,5,0,5
+core,hu.nye.spring.core.request,MovieRequest,15,25,0,0,8,9,4,5,4,5
+core,hu.nye.spring.core.entity,MovieEntity.Builder,5,37,0,0,2,10,1,6,1,6
+core,hu.nye.spring.core.entity,MovieEntity,17,43,0,0,8,17,5,8,5,8
+core,hu.nye.spring.core.entity,ScreeningEntity,3,0,0,0,1,0,1,0,1,0
+core,hu.nye.spring.core.exception,MovieNotFoundException,0,3,0,0,0,1,0,1,0,1
+core,hu.nye.spring.core,Main,8,0,0,0,3,0,2,0,2,0
+core,hu.nye.spring.core.controller,MovieController,24,0,0,0,6,0,5,0,5,0
+core,hu.nye.spring.core.controller,ExceptionHandlerController,4,0,0,0,2,0,2,0,2,0
+core,hu.nye.spring.core.service,MovieService,6,66,0,0,2,17,0,5,0,5
